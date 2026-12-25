@@ -1,5 +1,29 @@
-# Vue 3 + Vite
+# Калькуляторы (Vue 3 + Vite)
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Учебное приложение на Vue 3: линейные и квадратные уравнения, разложение числа на множители, перевод между системами счисления.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+Сайт автоматически собирается и публикуется на GitHub Pages при каждом пуше в ветку `main`.
+
+## Локальный запуск
+
+```bash
+npm install
+npm run dev
+```
+
+Сборка и предпросмотр production-версии:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Деплой на GitHub Pages
+
+Деплой настроен через GitHub Actions (`.github/workflows/deploy.yml`):
+
+1. При пуше в `main` workflow устанавливает зависимости, собирает проект (`npm run build`) и выкладывает содержимое папки `dist` на GitHub Pages.
+2. В настройках репозитория **Settings → Pages → Build and deployment → Source** должен быть выбран вариант **GitHub Actions** (если Pages ещё не включены, workflow включит их сам).
+3. Сайт будет доступен по адресу: <https://kiss-st.github.io/>.
+
+В `vite.config.js` задан `base: './'`, поэтому пути к скриптам, стилям и favicon относительные — сборка будет работать и в корне домена, и в подпапке (если репозиторий переименовать).
